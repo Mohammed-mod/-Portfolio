@@ -136,7 +136,7 @@ export const UI_COPY = {
       ar: 'محمد الفاتح موسى عبده — ملف أعمال التواصل الاجتماعي',
     },
     description: {
-      en: 'Bilingual Arabic and English portfolio of Mohamed Elfatih Mousa Abdo, IT graduate applying for Junior Social Media Specialist at Thahabi.',
+      en: 'Bilingual portfolio of Mohamed Elfatih Mousa Abdo, showcasing social media content, visual design, copywriting and short-form video concepts.',
       ar: 'ملف أعمال ثنائي اللغة لمحمد الفاتح موسى عبده، خريج تقنية المعلومات المتقدم لوظيفة أخصائي تواصل اجتماعي مبتدئ في ذهبي.',
     },
   },

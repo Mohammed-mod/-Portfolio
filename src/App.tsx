@@ -6,6 +6,8 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Portfolio } from './components/Portfolio';
 import { ProjectModal } from './components/ProjectModal';
+import { SelectedWork } from './components/SelectedWork';
+import { SelectedWorkModal } from './components/SelectedWorkModal';
 import { Skills } from './components/Skills';
 import {
   ContactDetails,
@@ -14,6 +16,7 @@ import {
   PortfolioProject,
   UI_COPY,
 } from './data/portfolioData';
+import { SelectedWorkItem } from './data/selectedWorkData';
 
 const LANG_KEY = 'me_portfolio_lang';
 const CONTACT_KEY = 'me_portfolio_contact_v1';
@@ -57,6 +60,8 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(
     null
   );
+  const [selectedWorkItem, setSelectedWorkItem] =
+    useState<SelectedWorkItem | null>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -121,6 +126,7 @@ export default function App() {
           onPortraitChange={handlePortraitChange}
         />
         <Skills lang={lang} />
+        <SelectedWork lang={lang} onSelectItem={setSelectedWorkItem} />
         <Portfolio lang={lang} onSelectProject={setSelectedProject} />
         <Contact
           lang={lang}
@@ -130,6 +136,12 @@ export default function App() {
       </main>
 
       <Footer lang={lang} onToggleLang={toggleLanguage} />
+
+      <SelectedWorkModal
+        item={selectedWorkItem}
+        lang={lang}
+        onClose={() => setSelectedWorkItem(null)}
+      />
 
       <ProjectModal
         project={selectedProject}
